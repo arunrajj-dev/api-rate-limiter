@@ -1,0 +1,11 @@
+services:
+  redis:
+    image: redis:8.2.11-alpine
+    ports:
+      - '127.0.0.1:6379:6379'
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 1s
+      timeout: 1s
+      retries: 15

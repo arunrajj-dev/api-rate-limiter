@@ -1,0 +1,39 @@
+{
+  "name": "api-rate-limiter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24 || ^26"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "dev": "node --env-file-if-exists=.env --experimental-strip-types --watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:redis": "vitest run tests/redis",
+    "benchmark": "npm run build && node benchmarks/run.mjs",
+    "example": "npm run build && node examples/demo.mjs"
+  },
+  "dependencies": {
+    "express": "^5",
+    "redis": "^5",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3",
+    "supertest": "^7",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8",
+    "vitest": "^5.1.2"
+  }
+}
